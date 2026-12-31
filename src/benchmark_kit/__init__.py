@@ -1,3 +1,34 @@
-"""Reproducible k6 and Locust load-benchmarking harness with Requests Per Second (RPS), p50/p95/p99 latency, and error-budget Continuous Integration (CI) release gates."""
+"""Reproducible k6 / Locust load-benchmarking harness and SLO error-budget CI release gate."""
+
+from benchmark_kit.analyzer import (
+    PRODUCTION_K6_BASELINE,
+    PRODUCTION_LOCUST_BASELINE,
+    BenchmarkAnalyzer,
+    compute_percentile,
+)
+from benchmark_kit.schemas import (
+    BenchmarkSummary,
+    ErrorBudgetPolicy,
+    GateDecision,
+    GateStatus,
+    LatencyPercentiles,
+    RequestSample,
+    ToolSource,
+)
 
 __version__ = "0.1.0"
+
+__all__ = [
+    "BenchmarkAnalyzer",
+    "BenchmarkSummary",
+    "ErrorBudgetPolicy",
+    "GateDecision",
+    "GateStatus",
+    "LatencyPercentiles",
+    "PRODUCTION_K6_BASELINE",
+    "PRODUCTION_LOCUST_BASELINE",
+    "RequestSample",
+    "ToolSource",
+    "__version__",
+    "compute_percentile",
+]
